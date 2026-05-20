@@ -1,0 +1,89 @@
+/* =============================================
+   KisanMitra – Animations
+   ============================================= */
+
+/* ---- AOS (Animate on Scroll) ---- */
+[data-aos] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+[data-aos].aos-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-aos][data-delay="100"] { transition-delay: 0.1s; }
+[data-aos][data-delay="200"] { transition-delay: 0.2s; }
+[data-aos][data-delay="300"] { transition-delay: 0.3s; }
+[data-aos][data-delay="400"] { transition-delay: 0.4s; }
+[data-aos][data-delay="500"] { transition-delay: 0.5s; }
+
+/* ---- Pulse ---- */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.pulse { animation: pulse 2s ease-in-out infinite; }
+
+/* ---- Shimmer loading ---- */
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ---- Counter increment ---- */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Fade in ---- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in { animation: fadeIn 0.5s ease forwards; }
+
+/* ---- Slide up ---- */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.slide-up { animation: slideUp 0.5s ease forwards; }
+
+/* ---- Loading dots ---- */
+.loading-dots span {
+  display: inline-block;
+  width: 8px; height: 8px;
+  background: var(--green-mid);
+  border-radius: 50%;
+  margin: 0 3px;
+  animation: loadDot 1.2s ease-in-out infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes loadDot {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-8px); opacity: 1; }
+}
+
+/* ---- Weather icon spin ---- */
+.weather-icon-anim { animation: weatherSpin 10s linear infinite; }
+@keyframes weatherSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Card hover glow ---- */
+.service-card:hover {
+  box-shadow: 0 20px 60px rgba(26,107,60,0.18), 0 0 0 1px var(--green-light);
+}
+
+/* ---- Navbar transition ---- */
+.navbar { transition: height 0.3s, box-shadow 0.3s, background 0.3s; }
